@@ -47,7 +47,7 @@ jobs:
         run: |
           cd mobile-rn/android
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a --no-daemon
 
       - name: Preparar arquivo APK final
         run: |

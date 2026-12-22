@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Dices, Play, RotateCcw, Shield, Sparkles, Crosshair } from 'lucide-react';
+import { Dices, Download, Play, RotateCcw, Shield, Sparkles, Crosshair } from 'lucide-react';
 import type { VocationId } from '../types/game';
 import { VOCATIONS } from '../engine/dnd';
 import { drawHero } from '../engine/pixelArt';
 import { OfflineIndicator, PWAInstallButton } from './PWAInstallButton';
+
+const NATIVE_APK_DOWNLOAD_URL =
+  'https://github.com/cgoulart01/Rpg/releases/latest/download/CronicasDeThaisgard-native-offline.apk';
 
 interface TitleScreenProps {
   hasSavedGame: boolean;
@@ -74,7 +77,16 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             <p className="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
               Explore zonas em pixel art no estilo Game Boy Color, enfrente monstros clássicos em turnos táticos, role o d20 do ambiente e colete equipamentos procedurais.
             </p>
-            <div className="flex justify-center pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <a
+                href={NATIVE_APK_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Baixar APK Android (Offline)</span>
+              </a>
               <PWAInstallButton />
             </div>
           </header>
