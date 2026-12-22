@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-native-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-native-apk:
     runs-on: ubuntu-latest

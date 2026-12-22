@@ -6,8 +6,8 @@ const workspaceRoot = path.resolve(projectRoot, '..');
 
 const config = getDefaultConfig(projectRoot);
 
-// Allow Metro to watch and bundle the shared pure TypeScript engine in ../src/
-config.watchFolders = [workspaceRoot];
+// Allow Metro to watch and bundle only the shared pure TypeScript engine in ../src/
+config.watchFolders = [path.resolve(workspaceRoot, 'src')];
 
 // Always resolve React Native dependencies strictly from mobile-rn/node_modules
 // so the web React 19 install in the parent folder never collides with RN React 18.
