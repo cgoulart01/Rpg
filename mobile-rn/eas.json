@@ -6,15 +6,17 @@
   "build": {
     "preview": {
       "distribution": "internal",
-      "withoutCredentials": true,
       "android": {
+        "image": "latest",
+        "withoutCredentials": true,
         "buildType": "apk"
       }
     },
     "production": {
       "distribution": "internal",
-      "withoutCredentials": true,
       "android": {
+        "image": "latest",
+        "withoutCredentials": true,
         "buildType": "apk"
       }
     }
